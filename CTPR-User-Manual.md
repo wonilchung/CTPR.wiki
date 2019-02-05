@@ -100,3 +100,44 @@ To assess the computational feasibility of CTPR for biobank-based GWAS data, we 
 # 4. Input File Format
 CTPR requires three input files containing genotype, phenotype and summary data. Genotype files can be in dosage (.dose or .mldose) formats and phenotype and summary files can be in the text (txt) file.
 
+## 4.1. Genotype File Format
+SNPs in dosage format. This dosage file contains only genotype information. The number of rows is equivalent to the number of individuals and the number of columns is equal to the number of markers.
+
+    test.dose (no header line; columns are SNP1, SNP2, SNP3, …)
+    0.79304	0.54848	0.86099	....
+    0.79304	-1.51711	-2.33368	....
+    -0.87451	-1.51711	0.86099	....
+    ....
+
+SNPs in MACH format. This dosage file (mldose) contains IDs for individual and genotypes and the information file (mlinfo) contains SNP IDs, allelles, frequency and Rsq.
+
+    test.mldose (no header line; columns are Family ID, Individual ID, SNP1, SNP2, SNP3…)
+    FID1	IID1	0.79304	0.54848	0.86099	....
+    FID1	IID2	0.79304	-1.51711	-2.33368	....
+    FID2	IID3	-0.87451	-1.51711	0.86099	....
+    ....
+    test.mlinfo
+    SNP	Al1	Al2	Freq	Quality	Rsq
+    SNP1	A	C	0.2467	0.6943	0.999
+    SNP2	C	G	0.0583	0.4935	0.879
+    SNP3	G	A	0.4829	0.5932	0.694
+    ....
+
+## 4.2. Phenotype File Format
+This file contains phenotype information. Each line is a number indicating the phenotype value for each individual in turn, in the same order as in genotype file and Each column is related to each phenotype. The number of rows should be equal to the number of individuals and the number of columns should be equal to the number of phenotype.
+
+    phenotype.txt (no header line; columns are 1st phenotype, 2nd phenotype, …)
+    -2.41873	-0.90627
+    0.74807	-0.20951
+    1.44223	1.26426
+    ....
+
+## 4.3. Summary File Format
+This file contains summary statistics for all markers. The first column is marker id, the second column is its minor allele frequency (MAF), the third column is its maker effect and the fourth column is its standard error of marker effect. This file contains marker effects for multiple phenotypes. The number of rows is the same as the number of markers (m) and the number of columns is 2*p+2 where p is the number of phenotypes. 
+
+    summary.txt (no header line; columns are SNPID, MAF, Beta1, SE1,…)
+    1       0.43139     0.01826    0.01195
+    2       0.67261    -0.00978    0.01205
+    3       0.67029    -0.00969    0.01195
+    4       0.33718     0.00069    0.01218
+    ....
