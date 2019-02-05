@@ -31,21 +31,26 @@ Version 1.0 (March 3, 2017):
 The CTPR_vX.X.tar.gz download package contains a standalone (i.e., statically linked) 64-bit Linux executable, CTPR, which we have tested on several Linux systems. If you wish to compile your own version of the CTPR software from the source code, you will need to ensure that compiler requirements and library dependencies are fulfilled, and you will need to make appropriate modifications to the Makefile (MakefileSpp for a single node version or MakfileMpi for MPI version). We explain how to install required packages and compile CTPR software on linux system below.
 ### [CentOS]
 (1) Install R and RcppArmadillo package
+
 wget http://mirror.las.iastate.edu/CRAN/src/base/R-3/R-3.4.4.tar.gz
 tar xvfz R-3.4.4.tar.gz
 install.packages('RcppArmadillo')
+
 (2) Install openmpi
 wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
 tar -xvf openmpi-2.0.4.tar.gz
+
 (3) Compile CTPR
 make -f MakefileMpi
 make -f MakefileSpp
+
 ### [Debian Linux]
 (1) Install R and RcppArmadillo package
 sudo apt-get update
 sudo apt-get install r-base-core
 sudo apt-get install r-base
 install.packages('RcppArmadillo')
+
 (2) Install openmpi
 apt-cache policy openmpi-bin
 apt-cache policy openmpi-doc
@@ -54,6 +59,7 @@ apt-cache policy libibnetdisc-dev
 wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
 sudo apt-get install libibnetdisc-dev
 tar -xvf openmpi-2.0.4.tar.gz
+
 (3) Compile CTPR
 make -f MakefileMpi
 make -f MakefileSpp
