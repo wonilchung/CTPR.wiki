@@ -33,32 +33,70 @@ Version 1.0 (March 3, 2017):
 The CTPR_vX.X.tar.gz download package contains a standalone (i.e., statically linked) 64-bit Linux executable, CTPR, which we have tested on several Linux systems. If you wish to compile your own version of the CTPR software from the source code, you will need to ensure that compiler requirements and library dependencies are fulfilled, and you will need to make appropriate modifications to the Makefile (MakefileSpp for a single node version or MakfileMpi for MPI version). We explain how to install required packages and compile CTPR software on linux system below.
 ### [CentOS]
 (1) Install R and RcppArmadillo package
-`wget http://mirror.las.iastate.edu/CRAN/src/base/R-3/R-3.4.4.tar.gz`
-`tar xvfz R-3.4.4.tar.gz`
-`install.packages('RcppArmadillo')`
+
+    wget http://mirror.las.iastate.edu/CRAN/src/base/R-3/R-3.4.4.tar.gz
+    tar xvfz R-3.4.4.tar.gz
+    install.packages('RcppArmadillo')
+
 (2) Install openmpi
-`wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz`
-`tar -xvf openmpi-2.0.4.tar.gz`
+
+    wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
+    tar -xvf openmpi-2.0.4.tar.gz
+
 (3) Compile CTPR
-`make -f MakefileMpi`
-`make -f MakefileSpp`
+
+    make -f MakefileMpi
+    make -f MakefileSpp
+
 ### [Debian Linux]
 (1) Install R and RcppArmadillo package
-`sudo apt-get update`
-`sudo apt-get install r-base-core`
-`sudo apt-get install r-base`
-`install.packages('RcppArmadillo')`
+
+    sudo apt-get update
+    sudo apt-get install r-base-core
+    sudo apt-get install r-base
+    install.packages('RcppArmadillo')
+
 (2) Install openmpi
-`apt-cache policy openmpi-bin`
-`apt-cache policy openmpi-doc`
-`apt-cache policy libopenmpi-dev`
-`apt-cache policy libibnetdisc-dev`
-`wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz`
-`sudo apt-get install libibnetdisc-dev`
-`tar -xvf openmpi-2.0.4.tar.gz`
+
+    apt-cache policy openmpi-bin
+    apt-cache policy openmpi-doc
+    apt-cache policy libopenmpi-dev
+    apt-cache policy libibnetdisc-dev
+    wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
+    sudo apt-get install libibnetdisc-dev
+    tar -xvf openmpi-2.0.4.tar.gz
+
 (3) Compile CTPR
-`make -f MakefileMpi`
-`make -f MakefileSpp`
+
+    make -f MakefileMpi
+    make -f MakefileSpp
 
 ## 2.3. Running CTPR
 To run the ctpr executable, simply invoke ./ctpr or ./ctprmpi the Linux command line (within the CTPR install directory). The example/ subdirectory contains example data and code, so you can learn how to execute CTPR software. To obtain information on license of CTPR, run: ./ctpr –l or ./ctprmpi –l. To obtain full list of CTPR options, run: ./ctpr –h or ./ctprmpi –h.
+
+# 3. Computing Requirements
+Basically, CTPR can run on any computing system including PC and Mac but with large-scale biobank-based GWAS data, we recommend using Linux-based high performance computing cluster. For distributed high performance computing, clusters utilize job schedulers such as LSF (Load Sharing Facility) and SLURM (Simple Linux Utility for Resource Management) to start, execute and monitor jobs on a set of allocated computing nodes. We will explain how to execute CTPR on cluster computer using SLURM.
+
+## 3.1. Operating system
+We have only compiled and tested CTPR on Linux computing environments including CenOS and Debian Linux. However, the source code is available and thus you can compile CTPR for a different OS.
+
+## 3.2. Memory
+For typical data sets, CTPR utilizes approximately N*M*4 bytes of memory, where N is the number of individuals and M is the number of SNPs. More precisely:
+
+N = # of individuals in dosage file (MACH output format; mldose) that satisfy all of the conditions:
+- listed in any --keep file
+- not listed in any --remove file
+
+M = # of SNPs in information file (MACH output format; mlinfo) that satisfy all of the conditions:
+- listed in any --include file 
+- not listed in any --exclude file
+
+## 3.3 Running time
+To assess the computational feasibility of CTPR for biobank-based GWAS data, we tested with N=437K individuals and P=1M SNPs from UK Biobank, which required ~1.7TB of memory with float data type (i.e. 437K*1M*4B=~1.7TB)4. The CTPR ran on 40 cores (Intel Xeon CPU 2.1 GHz) with 48GB of memory for each core, total of ~1.9TB of memory, for up to 7 days to complete the analyses with 40 core-groups (exact solution). The running time of CTPR depends linearly not only on the sample size (N) and the number of SNPs (P) but also on the number of core-group (q), which represents O(NPq). With 10 core-groups (approximate solution), the running time of CTPR dropped to ~1.75 days and it still generated almost the same predictive performance as exact solution due to good convergence. Even when sample size increases, the running time is able to remain similar because larger sample size increases likelihood of convergence and therefore less number of core-groups are needed. When you use Slurm scheduler, you can specify as
+
+    sbatch -n 40 --mem-per-cpu=48G -p mpi -t 5-00:00:00 --wrap="mpirun -np 40 ./ctprmpi --ng 40 …”
+    sbatch -n 40 --mem-per-cpu=48G -p mpi -t 5-00:00:00 --wrap="mpirun -np 40 ./ctprmpi --ng 10 …"
+
+# 4. Input File Format
+CTPR requires three input files containing genotype, phenotype and summary data. Genotype files can be in dosage (.dose or .mldose) formats and phenotype and summary files can be in the text (txt) file.
+
