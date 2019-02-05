@@ -168,8 +168,8 @@ This file contains summary statistics for all markers. The first column is marke
 
 ## 5.2. Example Codes
 
-<running ctpr>
-    ./ctpr \
+running ctpr
+    ctpr \
       --out  ./res/test \
       --dos final_5000_train.dose \
       --phe final_pheno_5000_train.phe \
@@ -177,9 +177,9 @@ This file contains summary statistics for all markers. The first column is marke
       --phe-test final_5000_test.phe \
       --separ-ind 7400,7400 \
       --penalty 1 \
-      --lambda2 0
+      --lambda2 0 \
 
-<running ctprmpi>
+running ctprmpi
     mpirun -x LD_PRELOAD=libmpi.so -np 2 ./ctprmpi \
       --out  ./res/testmpimcp \
       --dos final_one_scaled_5000_train \
