@@ -6,8 +6,10 @@ The CTPR (Cross-Trait / Cross-eThnic Penalized Regression) software was original
 
 ### Citations
 The CTPR algorithm is described in the following reference:
-Wonil Chung, Jun Chen, Constance Turman, Sara Lindstrom, Zhaozhong Zhu, Po-Ru Loh, Peter Kraft and Liming Liang (2019), Efficient cross-trait penalized regression increases prediction accuracy in large cohorts using secondary phenotypes. Nature Communications, 10, 569.
-Wonil Chung and Liming Liang, (2019), Improving the polygenic risk prediction by incorporating LD information from multi-ethnic Biobank data. In preparation.
+
+Wonil Chung, Jun Chen, Constance Turman, Sara Lindstrom, Zhaozhong Zhu, Po-Ru Loh, Peter Kraft and Liming Liang (2019), Efficient cross-trait penalized regression increases prediction accuracy in large cohorts using secondary phenotypes, Nature Communications, 10, 569.
+
+Wonil Chung and Liming Liang, (2019), Improving the polygenic risk prediction by incorporating LD information from multi-ethnic Biobank data, In preparation.
 
 ### Questions and Requests
 If you have any questions on CTPR software, please email to Wonil Chung (wchung@hsph.harvard.edu).
