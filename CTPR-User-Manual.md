@@ -141,3 +141,55 @@ This file contains summary statistics for all markers. The first column is marke
     3       0.67029    -0.00969    0.01195
     4       0.33718     0.00069    0.01218
     ....
+
+# 5. Running CTPR
+## 5.1. CTPR Options
+    --out or --output [prefix]: specify output file prefix
+    --dos or --dosage [filename]: specify dosage file name for training
+    --dos-ext or --dosage-extension [ext]: specify dosage file extension for training
+    --phe or --phenotype [filename]: specify phenotype file name for training
+    --dos-test or --dosage-test [filename]: specify dosage file name for testing
+    --dos-test-ext or --dosage-test-extension [ext]: specify dosage file extension for testing
+    --phe-test or --phenotype-test [filename]: specify phenotype file name for testing
+    --sum or --summary [filename]: specify summary file name
+    --sum-ext or --summary-extension [ext]: specify summary file extension
+    --num-phe or --number-phenotype [num]: specify the number of phenotypes to be analyzed (default 1)
+    --num-sum or --number-summary [num]: specify the number of phenotypes for summary file (default 1)
+    --separ-ind or --separate-individual [num,num,..]: specify the numbers of individuals for each phenotypes separated by comma (,) in case of multiple phenotypes
+    --penalty or --penalty-term [num]: specify the sparsity and cross-trait penalty terms (default 1; 1: Lasso+CTPR; 2: MCP+CTPR)
+    --nfold or --number-fold [num]: specify the number of folds for coordinate decent algorithm (default 5)
+    --prop or --proportion [num]: specify proportion of maximum number of non-zero beta (default 0.25)
+    --lambda2 or --lambda2-option [num]: specify value for lambda2. If negative value is specified, pre-specified values are used for lambda2 (default -3; -1: λ_2=(0, 0.94230, 1.60280, 3.37931); -2: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931); -3: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 24.5); -4: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 8.5, 15.5, 24.5))
+    --ng or --number-group [num]: specify the number of group for MPI mode (default number of MPI nodes)
+    --st or --start-number [num]: specify starting number for MPI files (default 1)
+    --flamb1 or --first-lambda1 [num]: specify first lambda1 value for MPI mode (default 1)
+    --llamb1 or --last-lambda1 [num]: specify last lambda1 value for MPI mode (default 100)
+    --scaling or --scaling-phenotype: specify for scaling secondary phenotypes using simple linear regression between phenotypes and genotypes
+
+## 5.2. Example Codes
+
+<running ctpr>
+    ./ctpr \
+      --out  ./res/test \
+      --dos final_5000_train.dose \
+      --phe final_pheno_5000_train.phe \
+      --dos-test final_5000_test.dose \
+      --phe-test final_5000_test.phe \
+      --separ-ind 7400,7400 \
+      --penalty 1 \
+      --lambda2 0
+
+<running ctprmpi>
+    mpirun -x LD_PRELOAD=libmpi.so -np 2 ./ctprmpi \
+      --out  ./res/testmpimcp \
+      --dos final_one_scaled_5000_train \
+      --dos-ext dose \
+      --phe final_one_summary_pheno_5000_train.phe \
+      --dos-test final_one_scaled_5000_test \
+      --dos-test-ext dose \
+      --phe-test final_one_summary_pheno _5000_test.phe \
+      --sum final_one_marginal_beta _part \
+      --sum-ext txt \
+      --num-phe 1 \
+      --penalty 2 \
+      --lambda2 0.13920
