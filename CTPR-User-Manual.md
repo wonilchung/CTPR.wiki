@@ -169,6 +169,7 @@ This file contains summary statistics for all markers. The first column is marke
 ## 5.2. Example Codes
 
 running ctpr
+
     ctpr \
       --out  ./res/test \
       --dos final_5000_train.dose \
@@ -180,6 +181,7 @@ running ctpr
       --lambda2 0 \
 
 running ctprmpi
+
     mpirun -x LD_PRELOAD=libmpi.so -np 2 ./ctprmpi \
       --out  ./res/testmpimcp \
       --dos final_one_scaled_5000_train \
