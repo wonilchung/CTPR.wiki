@@ -133,13 +133,13 @@ This file contains phenotype information. Each line has numbers indicating multi
     ....
 
 ## 4.3. Summary File Format
-This file contains summary statistics for all markers. The first column is marker id, the second column is its minor allele frequency (MAF), the third column is its maker effect and the fourth column is its standard error of marker effect. This file contains marker effects for multiple phenotypes. The number of rows is the same as the number of markers (m) and the number of columns is 2*p+2 where p is the number of phenotypes. 
+This file contains summary statistics for all markers. The first column is marker id, the second column is its minor allele frequency (MAF), the third column is its maker effect (beta) and the fourth column is its standard error of marker effect (se). This file contains marker effects for multiple phenotypes. The number of rows is the same as the number of markers (P) and the number of columns is 2*K+2 where K is the number of phenotypes.
 
-    summary.txt (no header line; columns are SNPID, MAF, Beta1, SE1,…)
-    1       0.43139     0.01826    0.01195
-    2       0.67261    -0.00978    0.01205
-    3       0.67029    -0.00969    0.01195
-    4       0.33718     0.00069    0.01218
+    summary.txt (no header line; columns are marker name, minor allele frequency, beta1, se1,, beta2, se2…)
+    1       0.43139     0.01826    0.01195     0.03643    0.01533
+    2       0.67261    -0.00978    0.01205    -0.02564    0.01536
+    3       0.67029    -0.00969    0.01195     0.03246     0.01364
+    4       0.33718     0.00069    0.01218    -0.02464     0.01467
     ....
 
 # 5. Running CTPR
@@ -155,16 +155,24 @@ This file contains summary statistics for all markers. The first column is marke
     --sum-ext or --summary-extension [ext]: specify summary file extension
     --num-phe or --number-phenotype [num]: specify the number of phenotypes to be analyzed (default 1)
     --num-sum or --number-summary [num]: specify the number of phenotypes for summary file (default 1)
-    --separ-ind or --separate-individual [num,num,..]: specify the numbers of individuals for each phenotypes separated by comma (,) in case of multiple phenotypes
-    --penalty or --penalty-term [num]: specify the sparsity and cross-trait penalty terms (default 1; 1: Lasso+CTPR; 2: MCP+CTPR)
+    --separ-ind or --separate-individual [num,num,..]: specify the numbers of individuals for each phenotypes 
+      separated by comma (,) in case of multiple phenotypes
+    --penalty or --penalty-term [num]: specify the sparsity and cross-trait penalty terms 
+      (default 1; 1: Lasso+CTPR; 2: MCP+CTPR)
     --nfold or --number-fold [num]: specify the number of folds for coordinate decent algorithm (default 5)
     --prop or --proportion [num]: specify proportion of maximum number of non-zero beta (default 0.25)
-    --lambda2 or --lambda2-option [num]: specify value for lambda2. If negative value is specified, pre-specified values are used for lambda2 (default -3; -1: λ_2=(0, 0.94230, 1.60280, 3.37931); -2: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931); -3: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 24.5); -4: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 8.5, 15.5, 24.5))
+    --lambda2 or --lambda2-option [num]: specify value for lambda2. 
+      If negative value is specified, pre-specified values are used for lambda2 
+     (default -3; -1: λ_2=(0, 0.94230, 1.60280, 3.37931); 
+     -2: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931); 
+     -3: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 24.5); 
+     -4: λ_2=(0, 0.06109, 0.94230, 0.13920, 0.24257, 0.38582, 0.59756, 0.94230, 1.60280, 3.37931, 8.5, 15.5, 24.5))
     --ng or --number-group [num]: specify the number of group for MPI mode (default number of MPI nodes)
     --st or --start-number [num]: specify starting number for MPI files (default 1)
     --flamb1 or --first-lambda1 [num]: specify first lambda1 value for MPI mode (default 1)
     --llamb1 or --last-lambda1 [num]: specify last lambda1 value for MPI mode (default 100)
-    --scaling or --scaling-phenotype: specify for scaling secondary phenotypes using simple linear regression between phenotypes and genotypes
+    --scaling or --scaling-phenotype: specify for scaling secondary phenotypes 
+      using simple linear regression between phenotypes and genotypes
 
 ## 5.2. Example Codes
 
