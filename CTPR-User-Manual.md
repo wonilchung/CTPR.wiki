@@ -81,13 +81,13 @@ Basically, CTPR can run on any computing system including PC and Mac but with la
 We have only compiled and tested CTPR on Linux computing environments including CenOS and Debian Linux. However, the source code is available and thus you can compile CTPR for a different OS.
 
 ## 3.2. Memory
-For typical data sets, CTPR utilizes approximately N*M*4 bytes of memory, where N is the number of individuals and M is the number of SNPs. More precisely:
+For typical data sets, CTPR utilizes approximately N*P*4 bytes of memory, where N is the number of individuals and P is the number of SNPs. More precisely:
 
 N = # of individuals in dosage file (MACH output format; mldose) that satisfy all of the conditions:
 - listed in any --keep file
 - not listed in any --remove file
 
-M = # of SNPs in information file (MACH output format; mlinfo) that satisfy all of the conditions:
+P = # of SNPs in information file (MACH output format; mlinfo) that satisfy all of the conditions:
 - listed in any --include file 
 - not listed in any --exclude file
 
@@ -98,10 +98,10 @@ To assess the computational feasibility of CTPR for biobank-based GWAS data, we 
     sbatch -n 40 --mem-per-cpu=48G -p mpi -t 5-00:00:00 --wrap="mpirun -np 40 ./ctprmpi --ng 10 …"
 
 # 4. Input File Format
-CTPR requires three input files containing genotype, phenotype and summary data. Genotype files can be in dosage (.dose or .mldose) formats and phenotype and summary files can be in the text (txt) file.
+CTPR requires three input files containing genotype, phenotype and summary data. Genotype files can be in dosage (.dose or .mldose) formats and phenotype and summary files can be in the text (txt) file formats.
 
 ## 4.1. Genotype File Format
-SNPs in dosage format. This dosage file contains only genotype information. The number of rows is equivalent to the number of individuals and the number of columns is equal to the number of markers.
+Dosage format: The simple dosage file (.dose) contains only genotype information. The number of rows is equivalent to the number of individuals (N) and the number of columns is equal to the number of markers (P).
 
     test.dose (no header line; columns are SNP1, SNP2, SNP3, …)
     0.79304    0.54848    0.86099    ....
@@ -109,14 +109,14 @@ SNPs in dosage format. This dosage file contains only genotype information. The 
     0.87451    1.51711    0.86099    ....
     ....
 
-SNPs in MACH format. This dosage file (mldose) contains IDs for individual and genotypes and the information file (mlinfo) contains SNP IDs, allelles, frequency and Rsq.
+MACH format: The MACH dosage file (.mldose) contains individual IDs as well as genotypes. The MACH information file (.mlinfo) contains SNP IDs, two alleles, frequency and Imputation R2.
 
     test.mldose (no header line; columns are Family ID, Individual ID, SNP1, SNP2, SNP3…)
     FID1    IID1    0.79304    0.54848    0.86099    ....
     FID1    IID2    0.79304    1.51711    2.33368    ....
     FID2    IID3    0.87451    1.51711    0.86099    ....
     ....
-    test.mlinfo
+    test.mlinfo (header line; marker name, allele 1, allele 2, frequency of allele 1, probability for the most likely genotype, Imputation R2)
     SNP    Al1    Al2    Freq    Quality    Rsq
     SNP1    A      C    0.2467   0.6943    0.999
     SNP2    C      G    0.0583   0.4935    0.879
@@ -124,7 +124,7 @@ SNPs in MACH format. This dosage file (mldose) contains IDs for individual and g
     ....
 
 ## 4.2. Phenotype File Format
-This file contains phenotype information. Each line is a number indicating the phenotype value for each individual in turn, in the same order as in genotype file and Each column is related to each phenotype. The number of rows should be equal to the number of individuals and the number of columns should be equal to the number of phenotype.
+This file contains phenotype information. Each line has numbers indicating multiple phenotypic values for each individual in turn, in the same order as in genotype file. Each column is related to each phenotype. The number of rows should be equal to the number of individuals (N) and the number of columns should be equal to the number of phenotype (K).
 
     phenotype.txt (no header line; columns are 1st phenotype, 2nd phenotype, …)
     -2.41873    -0.90627
