@@ -30,49 +30,46 @@ Version 1.0 (March 3, 2017):
 - Initial release of CTPR.
 
 ## 2.2. Installation
-The CTPR_vX.X.tar.gz download package contains a standalone (i.e., statically linked) 64-bit Linux executable, CTPR, which we have tested on several Linux systems. If you wish to compile your own version of the CTPR software from the source code, you will need to ensure that compiler requirements and library dependencies are fulfilled, and you will need to make appropriate modifications to the Makefile (MakefileSpp for a single node version or MakfileMpi for MPI version). We explain how to install required packages and compile CTPR software on linux system below.
-### [CentOS]
-(1) Install R and RcppArmadillo package
+The ctpr_vx.x.tar.gz download package contains a standalone (i.e., statically linked) 64-bit Linux executable, CTPR, which we have tested on several Linux systems. If you wish to compile your own version of the CTPR software from the source code, you will need to ensure that compiler requirements and library dependencies are fulfilled, and you will need to make appropriate modifications to the Makefile (MakefileSpp for a single node version or MakfileMpi for MPI version). We explain how to install required packages and compile CTPR software on linux system below.
 
-    wget http://mirror.las.iastate.edu/CRAN/src/base/R-3/R-3.4.4.tar.gz
-    tar xvfz R-3.4.4.tar.gz
-    install.packages('RcppArmadillo')
+(1) Install Armadillo package
+
+Armadillo is a C++ library for linear algebra and scientific computing (see http://arma.sourceforge.net/). Before installing Armadillo package, you need to ensure CMake tool, LAPACK and BLAS (or preferably OpenBLAS) are installed on your system. If these tools are not installed, you can download them from http://www.cmake.org (CMake tool) and http://www.openblas.net/ (OpenBLAS library). If you wish to install the library and headers for Armadillo package in a user’s own directory, please use the option CMAKE_INSTALL_PREFIX as follows.
+
+    wget http://sourceforge.net/projects/arma/files/armadillo-9.200.7.tar.xz
+    tar xf armadillo-9.200.7.tar.xz
+    cd armadillo-9.200.7
+    cmake . -DCMAKE_INSTALL_PREFIX:PATH=/xxxx/armadillo-9.200.7
+    make && make install
 
 (2) Install openmpi
+
+The Open MPI Project is an open source Message Passing Interface implementation that is developed and maintained by a consortium of academic, research, and industry partners (see https://www.open-mpi.org/). 
 
     wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
     tar -xvf openmpi-2.0.4.tar.gz
 
 (3) Compile CTPR
 
-    make -f MakefileMpi
-    make -f MakefileSpp
-
-### [Debian Linux]
-(1) Install R and RcppArmadillo package
-
-    sudo apt-get update
-    sudo apt-get install r-base-core
-    sudo apt-get install r-base
-    install.packages('RcppArmadillo')
-
-(2) Install openmpi
-
-    apt-cache policy openmpi-bin
-    apt-cache policy openmpi-doc
-    apt-cache policy libopenmpi-dev
-    apt-cache policy libibnetdisc-dev
-    wget https://download.open-mpi.org/release/open-mpi/v2.0/openmpi-2.0.4.tar.gz
-    sudo apt-get install libibnetdisc-dev
-    tar -xvf openmpi-2.0.4.tar.gz
-
-(3) Compile CTPR
+Before compiling CTPR, you need to modify 'make file' (MakefileSpp for a single node version and MakefileMpi for MPI version) using customized paths for Armadillo (including LAPACK, BLAS) and Open MPI. 
 
     make -f MakefileMpi
     make -f MakefileSpp
 
 ## 2.3. Running CTPR
-To run the ctpr executable, simply invoke ./ctpr or ./ctprmpi the Linux command line (within the CTPR install directory). The example/ subdirectory contains example data and code, so you can learn how to execute CTPR software. To obtain information on license of CTPR, run: ./ctpr –l or ./ctprmpi –l. To obtain full list of CTPR options, run: ./ctpr –h or ./ctprmpi –h.
+Before running CTPR, it is necessary to specify the path for the dynamic shared libraries (i.e. xxx.so) CTPR was linked to. If the module system is installed on your system, you can use the ‘module load’ command. If not, you need to add all paths for Armadillo and Open MPI to LD_LIBRARY_PATH as follows.
+
+    module load gcc/6.2.0
+    module load openblas/0.2.19
+    module load openmpi/2.0.1
+    module load armadillo/9.200.7
+
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/app/gcc/6.2.0/lib:/n/app/gcc/6.2.0/lib64"
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/app/openblas/0.2.19/lib"
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/app/openmpi/2.0.1/lib"
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/home/wc120/packages/armadillo-9.200.7/lib64"
+
+To run CTPR, simply invoke ./ctpr or ./ctprmpi on the Linux command line (within the CTPR install directory). To obtain information on license of CTPR, run: ./ctpr –l or ./ctprmpi –l. To obtain full list of CTPR options, run: ./ctpr –h or ./ctprmpi –h. The example/ subdirectory contains example data and code, so you can learn how to execute CTPR software.
 
 # 3. Computing Requirements
 Basically, CTPR can run on any computing system including PC and Mac but with large-scale biobank-based GWAS data, we recommend using Linux-based high performance computing cluster. For distributed high performance computing, clusters utilize job schedulers such as LSF (Load Sharing Facility) and SLURM (Simple Linux Utility for Resource Management) to start, execute and monitor jobs on a set of allocated computing nodes. We will explain how to execute CTPR on cluster computer using SLURM.
