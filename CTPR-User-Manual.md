@@ -186,28 +186,53 @@ This file contains summary statistics for all markers. The first column is marke
 
 ## 6.1 Example codes for a single node version
 
-    ctpr \
-      --out  ./res/test \
-      --dos final_5000_train.dose \
-      --phe final_pheno_5000_train.phe \
-      --dos-test final_5000_test.dose \
-      --phe-test final_5000_test.phe \
-      --separ-ind 7400,7400 \
+    module load gcc/6.2.0
+    module load openblas/0.2.19
+    module load openmpi/2.0.1
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/groups/liang/program/armadillo-9.200.7/lib64"
+    cd /home/wc120/ctpr/v1.1/example
+
+    ../ctpr \
+      --out ./res/output_lasso_1 \
+      --dos ./sampletrain1.dose \
+      --phe ./samplepheno1.phe \
+      --dos-test ./sampletest1.dose \
+      --phe-test ./sampletestpheno1.phe \
+      --num-phe 2 \
       --penalty 1 \
-      --lambda2 0 \
+      --nfold 5
+
+    ../ctpr \
+      --out ./res/output_lasso_all \
+      --dos ./sampletrainall.dose \
+      --phe ./samplephenoall.phe \
+      --dos-test ./sampletestall.dose \
+      --phe-test ./sampletestphenoall.phe \
+      --num-phe 2 \
+      --penalty 1 \
+      --nfold 5
+
+    sbatch -p short -t 2:0:0 --mem 10G --wrap="code for single-node version"
 
 ## 6.2 Example codes for MPI version
 
-    mpirun -x LD_PRELOAD=libmpi.so -np 2 ./ctprmpi \
-      --out  ./res/testmpimcp \
-      --dos final_one_scaled_5000_train \
+    module load gcc/6.2.0
+    module load openblas/0.2.19
+    module load openmpi/2.0.1
+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/groups/liang/program/armadillo-9.200.7/lib64"
+    cd /home/wc120/ctpr/v1.1/example
+
+    mpirun -np 2 ../ctprmpi \
+      --ng 2 \
+      --out ./res/output_mpi_lasso_all \
+      --dos ./sampletrain \
       --dos-ext dose \
-      --phe final_one_summary_pheno_5000_train.phe \
-      --dos-test final_one_scaled_5000_test \
+      --phe ./samplephenoall.phe \
+      --dos-test ./sampletest \
       --dos-test-ext dose \
-      --phe-test final_one_summary_pheno _5000_test.phe \
-      --sum final_one_marginal_beta _part \
-      --sum-ext txt \
-      --num-phe 1 \
-      --penalty 2 \
-      --lambda2 0.13920
+      --phe-test ./sampletestphenoall.phe \
+      --num-phe 2 \
+      --penalty 1 \
+      --nfold 5
+
+    sbatch -p mpi -t 2-0:0:0 -n 20 --mem-per-cpu=10G --wrap="code for MPI version"
