@@ -190,7 +190,7 @@ This file contains summary statistics for all markers. The first column is marke
     module load openblas/0.2.19
     module load openmpi/2.0.1
     export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/groups/liang/program/armadillo-9.200.7/lib64"
-    cd /home/wc120/ctpr/v1.1/example
+    cd /n/groups/liang/program/ctpr-1.1/example
 
     ../ctpr \
       --out ./res/output_lasso_1 \
@@ -220,7 +220,7 @@ This file contains summary statistics for all markers. The first column is marke
     module load openblas/0.2.19
     module load openmpi/2.0.1
     export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/n/groups/liang/program/armadillo-9.200.7/lib64"
-    cd /home/wc120/ctpr/v1.1/example
+    cd /n/groups/liang/program/ctpr-1.1/example
 
     mpirun -np 2 ../ctprmpi \
       --ng 2 \
